@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A shared list is reachable only by its 24-character random code. The
+    // codes can't be listed or searched, so knowing one is what grants access.
+    match /lists/{code}/records/{id} {
+      function allowed() {
+        return request.auth != null && code.matches('^[a-z2-9]{24}$');
+      }
+      allow read: if allowed();
+      allow create: if allowed()
+        && id.matches('^[A-Za-z0-9_-]{1,64}$')
+        && request.resource.data.updatedAt is number
+        && request.resource.data.kind in ['place', 'review'];
+      // An older edit never replaces a newer one.
+      allow update: if allowed()
+        && request.resource.data.kind == resource.data.kind
+        && request.resource.data.updatedAt is number
+        && request.resource.data.updatedAt >= resource.data.updatedAt;
+      // Deleting is an update that sets deleted: true.
+    }
+  }
+}
