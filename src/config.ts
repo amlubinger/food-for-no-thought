@@ -6,7 +6,7 @@
  * project (firestore.rules is what protects the data).
  */
 export const MAPKIT_TOKEN =
-  'eyJraWQiOiJSMlA2M1ZQNTY5IiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiJMQUZHUUo0UkQ4IiwiaWF0IjoxNzk4MDc1NjIzLCJvcmlnaW4iOiJhbWx1YmluZ2VyLmdpdGh1Yi5pbyIsInNjb3BlIjoibWFwa2l0X2pzIn0.qoXXjxYyLx9bD_8UrIfiEpzs3A79p9HiT74DlponHcYLdru3bew5xxiKvM6xslD_m8H-H_aEmPpGg44oWn-jiA';
+  'eyJraWQiOiJIU1NBOTM4MjVYIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiJMQUZHUUo0UkQ4IiwiaWF0IjoxNzk4MDc3MzQ5LCJvcmlnaW4iOiJhbmRyZXdsdWJpbmdlci5kZXYiLCJzY29wZSI6Im1hcGtpdF9qcyJ9.uxXGfgwOfzUnc9OjOknXr4A2PpXlCRX2FmBHR2vN7aZgCtOtn-xVsR-Y8leOuYnk_T_hSjTCOjGGOInCsWZ_6Q';
 
 export const FIREBASE = {
   apiKey: 'AIzaSyCuY65WIeBCjLN_3OXpW6DZjH45MY4j2Hg',

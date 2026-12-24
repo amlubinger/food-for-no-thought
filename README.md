@@ -26,7 +26,7 @@ GitHub's free plan only publishes sites from **public** repositories. The code i
 Needs your Apple Developer account. The free allowance is 25,000 lookups a day.
 
 1. Sign in at <https://developer.apple.com/account>. Under **Certificates, Identifiers & Profiles > Services**, find **Maps** and open its tokens.
-2. Create a token: type **MapKit JS**, restriction **Domain**, website `<your-username>.github.io`, validity **No Expiration**.
+2. Create a token: type **MapKit JS**, restriction **Domain**, website `<your-username>.github.io` (or your custom domain, if GitHub Pages redirects to one), validity **No Expiration**.
 3. Paste it into `MAPKIT_TOKEN` in `src/config.ts` and push.
 
 The token is visible to anyone who looks at the site. That's expected, and the domain restriction is what stops it being used elsewhere.
