@@ -88,7 +88,11 @@ function PlacesMap({ entries, onOpen }: { entries: Entry[]; onOpen: (id: string)
       a.addEventListener('select', () => { a.selected = false; open.current(p.id); });
       return [a];
     });
-    if (pins.length) map.showItems(pins, { padding: new mapkit.Padding(50, 40, 40, 40) });
+    if (pins.length) map.showItems(pins, {
+      padding: new mapkit.Padding(50, 40, 40, 40),
+      // A lone pin would otherwise fill the map with one street corner.
+      minimumSpan: new mapkit.CoordinateSpan(0.02, 0.02),
+    });
   }, [map, key]);
   return failed ? <p className="problem">The map couldn't load. Check your connection.</p> : <div ref={box} className="map" />;
 }
