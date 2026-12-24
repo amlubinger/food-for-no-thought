@@ -81,6 +81,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .starpicker .lit { color: var(--gold-lit); }
 .empty { text-align: center; padding: 48px 16px; color: var(--soft); }
 .map { height: 62vh; border-radius: 16px; overflow: hidden; }
+.decide-map { margin-bottom: 24px; }
+.decide-map .map { height: 42vh; }
 
 .pick { background: var(--pick); color: var(--pick-ink); border-radius: 20px; padding: 24px 20px; margin-bottom: 24px; }
 .pick h2 { font-size: 30px; letter-spacing: -0.02em; margin: 4px 0 12px; overflow-wrap: anywhere; }
@@ -88,6 +90,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .pick .primary { background: var(--pick-btn); color: var(--pick-btn-ink); }
 .pick .secondary { background: transparent; color: inherit; border-color: rgb(255 255 255 / 0.45); }
 .pick .plain, .pick .stars { color: var(--pick-btn); }
+.pick .plain { padding-bottom: 0; }
 .pick .actions { margin-bottom: 0; }
 .pick :focus-visible { outline-color: var(--pick-btn); }
 .filters-head { display: flex; justify-content: space-between; align-items: center; }

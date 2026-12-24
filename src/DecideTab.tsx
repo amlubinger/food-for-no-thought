@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { matches, NO_FILTERS, pick, withinTime, type Filters, type Trip } from './decide';
-import { directionsUrl, trips, whereAmI } from './maps';
-import { Row } from './PlacesTab';
+import { directionsUrl, HAS_APPLE_MAP, trips, whereAmI } from './maps';
+import { PlacesMap, Row } from './PlacesTab';
 import type { Entry } from './records';
 import { useStore } from './store';
 import { ATTIRE, MEALS, SERVICE, TYPES } from './types';
@@ -23,6 +23,7 @@ export function DecideTab({ entries, filters: f, setFilters, onOpen, onSettings 
   const [attempt, setAttempt] = useState(0);
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
   const [pickedId, setPickedId] = useState<string | null>(null);
+  const [mapOpen, setMapOpen] = useState(false);
 
   const candidates = useMemo(() => entries.filter((e) => matches(e, f)), [entries, f]);
   const fixed = f.origin === 'home' ? settings.home : f.origin === 'other' ? f.other : null;
@@ -59,7 +60,12 @@ export function DecideTab({ entries, filters: f, setFilters, onOpen, onSettings 
   const showTrip = (t: Trip | null | undefined) => (t ? `${t.approx ? 'about ' : ''}${t.minutes} min` : key ? 'no travel time' : undefined);
 
   const picked = results.find((e) => e.place.id === pickedId && !skipped.has(e.place.id)) ?? null;
-  const left = results.filter((e) => !skipped.has(e.place.id)).length;
+  const remaining = results.filter((e) => !skipped.has(e.place.id));
+  const left = remaining.length;
+  // Keep the last pins up while travel times load, so the map doesn't blink empty.
+  const pins = useRef(remaining);
+  if (ready) pins.current = remaining;
+  const offMap = remaining.filter((e) => e.place.lat === null).length;
   const cuisines = [...new Set(entries.flatMap((e) => e.place.cuisines))].sort();
   const count = f.types.length + f.cuisines.length + f.meals.length + f.attire.length + f.service.length + f.prices.length +
     (f.minRating ? 1 : 0) + (f.status !== 'any' ? 1 : 0) + (f.origin !== 'any' ? 1 : 0);
@@ -105,7 +111,16 @@ export function DecideTab({ entries, filters: f, setFilters, onOpen, onSettings 
           </>
         )}
         {skipped.size > 0 && <button type="button" className="plain" onClick={() => { setSkipped(new Set()); setPickedId(null); }}>Bring back the {skipped.size} you passed on</button>}
+        {HAS_APPLE_MAP && (
+          <button type="button" className="plain" aria-expanded={mapOpen} onClick={() => setMapOpen(!mapOpen)}>{mapOpen ? 'Hide map' : 'Show on a map'}</button>
+        )}
       </section>
+      {mapOpen && (
+        <div className="decide-map">
+          <PlacesMap entries={pins.current} highlight={picked?.place.id} onOpen={onOpen} />
+          {offMap > 0 && <p className="hint">{offMap} {offMap === 1 ? "place isn't" : "places aren't"} matched to the map, so {offMap === 1 ? "it's" : "they're"} not shown.</p>}
+        </div>
+      )}
 
       <div className="filters-head"><h3>Filters</h3>{count > 0 && <button type="button" className="plain" onClick={() => setFilters(NO_FILTERS)}>Clear all</button>}</div>
       <Segments label="Been there?" value={f.status} onChange={(status) => set({ status })} options={[['any', 'Anywhere'], ['want', 'Somewhere new'], ['been', 'Been before']]} />

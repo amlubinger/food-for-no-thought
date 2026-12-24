@@ -62,7 +62,12 @@ export function PlacesTab({ entries, status, setStatus, onOpen, onAdd }: {
   );
 }
 
-function PlacesMap({ entries, onOpen }: { entries: Entry[]; onOpen: (id: string) => void }) {
+export function PlacesMap({ entries, highlight, onOpen }: {
+  entries: Entry[];
+  /** A place to show in gold, such as the current pick. */
+  highlight?: string;
+  onOpen: (id: string) => void;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<mapkit.Map | null>(null);
   const [failed, setFailed] = useState(false);
@@ -78,13 +83,13 @@ function PlacesMap({ entries, onOpen }: { entries: Entry[]; onOpen: (id: string)
     }).catch(() => setFailed(true));
     return () => { gone = true; m?.destroy(); };
   }, []);
-  const key = entries.map((e) => `${e.place.id}:${e.place.updatedAt}:${e.been}`).join();
+  const key = [highlight, ...entries.map((e) => `${e.place.id}:${e.place.updatedAt}:${e.been}`).sort()].join();
   useEffect(() => {
     if (!map) return;
     map.removeAnnotations(map.annotations);
     const pins = entries.flatMap(({ place: p, been }) => {
       if (p.lat === null || p.lng === null) return [];
-      const a = new mapkit.MarkerAnnotation(new mapkit.Coordinate(p.lat, p.lng), { title: p.name, color: been ? '#0f5c46' : '#d9542b' });
+      const a = new mapkit.MarkerAnnotation(new mapkit.Coordinate(p.lat, p.lng), { title: p.name, color: p.id === highlight ? '#e5a100' : been ? '#0f5c46' : '#d9542b' });
       a.addEventListener('select', () => { a.selected = false; open.current(p.id); });
       return [a];
     });
