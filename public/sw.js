@@ -1,6 +1,6 @@
 // Lets the app open with no signal. Pages: network first, so updates arrive
 // straight away. Built assets have hashed names, so cached copies never go stale.
-const CACHE = 'next-table-v1';
+const CACHE = 'food-for-no-thought-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 

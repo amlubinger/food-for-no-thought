@@ -5,7 +5,7 @@ import { DEMO, getState, onLocalEdit, receive } from './store';
 import type { Rec } from './types';
 
 const EMULATOR = import.meta.env.VITE_FIREBASE_EMULATOR === '1';
-const config = EMULATOR ? { ...FIREBASE, apiKey: 'demo', projectId: 'demo-next-table' } : FIREBASE;
+const config = EMULATOR ? { ...FIREBASE, apiKey: 'demo', projectId: 'demo-food-for-no-thought' } : FIREBASE;
 export const SYNC_READY = !DEMO && Boolean(config.apiKey && config.projectId);
 
 export type SyncStatus = 'off' | 'connecting' | 'on' | 'offline' | 'error';

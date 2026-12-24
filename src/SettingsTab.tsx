@@ -35,7 +35,7 @@ export function SettingsTab() {
     setMessage('');
   };
   const save = async () => {
-    const file = new File([exportBackup()], `next-table-${isoDate(new Date())}.json`, { type: 'application/json' });
+    const file = new File([exportBackup()], `food-for-no-thought-${isoDate(new Date())}.json`, { type: 'application/json' });
     if (navigator.canShare?.({ files: [file] })) return void navigator.share({ files: [file] }).catch(() => {});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(file);
@@ -96,7 +96,7 @@ export function SettingsTab() {
             e.target.value = '';
             if (!file) return;
             const n = importBackup(await file.text());
-            setBackup(n === null ? "That file isn't a Next Table backup." : 'Backup restored. Newer edits on this phone were kept.');
+            setBackup(n === null ? "That file isn't a Food for No Thought backup." : 'Backup restored. Newer edits on this phone were kept.');
           }} />
         </label>
       </div>

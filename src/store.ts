@@ -3,7 +3,7 @@ import { merge, newId, normalize } from './records';
 import type { Rec, Settings } from './types';
 
 export const DEMO = new URLSearchParams(location.search).has('demo');
-const PREFIX = DEMO ? 'next-table-demo' : 'next-table';
+const PREFIX = DEMO ? 'food-for-no-thought-demo' : 'food-for-no-thought';
 
 interface State {
   records: Map<string, Rec>;
@@ -80,7 +80,7 @@ export function importBackup(text: string): number | null {
 }
 
 export const exportBackup = () =>
-  JSON.stringify({ app: 'next-table', version: 1, records: [...state.records.values()] }, null, 2);
+  JSON.stringify({ app: 'food-for-no-thought', version: 1, records: [...state.records.values()] }, null, 2);
 
 export function onLocalEdit(fn: (recs: Rec[]) => void) {
   localEdits.add(fn);

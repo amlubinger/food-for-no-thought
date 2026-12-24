@@ -1,4 +1,4 @@
-# Next Table
+# Food for No Thought
 
 A home-screen web app for keeping track of places to eat: ones to try, ones we've been to, and help picking when nobody can decide.
 
